@@ -1,12 +1,12 @@
 {
   "schemaVersion": 8,
-  "revision": "278b766a33e4597290cd19f12a4d32bf28b2bfd0d6ce3ea7589dcab63e313b68",
-  "generatedAt": "2026-11-28T02:30:55.700Z",
-  "checkedAt": "2026-11-28T02:30:55.700Z",
-  "reportDate": "2026-11-28",
+  "revision": "d8485487399318689d06c880ac4c258bb9e9e4adf199a22e6a74e883c139160a",
+  "generatedAt": "2026-11-29T01:03:47.856Z",
+  "checkedAt": "2026-11-29T01:03:47.856Z",
+  "reportDate": "2026-11-29",
   "dataset": {
     "url": "dataset.json",
-    "sha256": "278b766a33e4597290cd19f12a4d32bf28b2bfd0d6ce3ea7589dcab63e313b68",
+    "sha256": "d8485487399318689d06c880ac4c258bb9e9e4adf199a22e6a74e883c139160a",
     "bytes": 6341681
   }
 }
