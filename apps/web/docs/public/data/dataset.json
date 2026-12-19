@@ -1,9 +1,9 @@
 {
   "schemaVersion": 8,
   "generatedAt": "2026-12-17T01:18:54.798Z",
-  "checkedAt": "2026-12-18T23:24:16.809Z",
-  "reportDate": "2026-12-19",
-  "previousReportDate": "2026-12-18",
+  "checkedAt": "2026-12-19T22:50:03.204Z",
+  "reportDate": "2026-12-20",
+  "previousReportDate": "2026-12-19",
   "proposals": [
     {
       "id": "callable-class-constructors",
