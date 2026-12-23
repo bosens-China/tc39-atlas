@@ -223,6 +223,53 @@ describe('Skill edition reference generator', () => {
     expect(updated).not.toContain('历史版本');
   });
 
+  it('恰好 5 个年份时历史折叠行输出单一年份而非范围', () => {
+    const references = createEditionReferences(
+      dataset([
+        proposal({
+          id: 'p-2027',
+          edition: 2027,
+          title: 'Temporal',
+          titleZh: null,
+        }),
+        proposal({
+          id: 'p-2026',
+          edition: 2026,
+          title: 'Upsert',
+          titleZh: null,
+        }),
+        proposal({
+          id: 'p-2025',
+          edition: 2025,
+          title: 'RegExp.escape',
+          titleZh: null,
+        }),
+        proposal({
+          id: 'p-2024',
+          edition: 2024,
+          title: 'Promise.withResolvers',
+          titleZh: null,
+        }),
+        proposal({
+          id: 'p-2023',
+          edition: 2023,
+          title: 'Array find from last',
+          titleZh: null,
+        }),
+      ]),
+    );
+    const before = [
+      '<!-- edition-references:start -->',
+      '<!-- edition-references:end -->',
+    ].join('\n');
+
+    const updated = updateEditionReferenceLinks(before, references);
+
+    expect(updated).toContain('历史版本（`ES2023`）');
+    expect(updated).not.toContain('`ES2023`–`ES2023`');
+    expect(updated).not.toContain('references/es2023.md');
+  });
+
   it.each([
     ['缺少标记', '# Skill'],
     [
