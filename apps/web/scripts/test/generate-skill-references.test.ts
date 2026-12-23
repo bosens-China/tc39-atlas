@@ -137,11 +137,45 @@ describe('Skill edition reference generator', () => {
     ).rejects.toThrow();
   });
 
-  it('根据实际年份更新受控链接区块并保留其他正文', () => {
+  it('直出最近 4 个年份提案清单并折叠更早历史版本', () => {
     const references = createEditionReferences(
       dataset([
-        proposal({ id: 'proposal-next', edition: 2028 }),
-        proposal({ id: 'proposal-current', edition: 2027 }),
+        proposal({
+          id: 'p-2028',
+          edition: 2028,
+          title: 'Next API',
+          titleZh: null,
+        }),
+        proposal({
+          id: 'p-2027',
+          edition: 2027,
+          title: 'Temporal',
+          titleZh: null,
+        }),
+        proposal({
+          id: 'p-2026',
+          edition: 2026,
+          title: 'Upsert',
+          titleZh: null,
+        }),
+        proposal({
+          id: 'p-2025',
+          edition: 2025,
+          title: 'RegExp.escape',
+          titleZh: null,
+        }),
+        proposal({
+          id: 'p-2024',
+          edition: 2024,
+          title: 'Promise.withResolvers',
+          titleZh: null,
+        }),
+        proposal({
+          id: 'p-2016',
+          edition: 2016,
+          title: 'Array.prototype.includes',
+          titleZh: null,
+        }),
       ]),
     );
     const before = [
@@ -157,11 +191,36 @@ describe('Skill edition reference generator', () => {
 
     const updated = updateEditionReferenceLinks(before, references);
 
-    expect(updated).toContain('- [ES2028](./references/es2028.md)');
-    expect(updated).toContain('- [ES2027](./references/es2027.md)');
-    expect(updated).not.toContain('references/es2026.md');
+    expect(updated).toContain(
+      '- **[ES2028](./references/es2028.md)**：Next API',
+    );
+    expect(updated).toContain(
+      '- **[ES2025](./references/es2025.md)**：RegExp.escape',
+    );
+    expect(updated).not.toContain('references/es2024.md');
+    expect(updated).not.toContain('Array.prototype.includes');
+    expect(updated).toContain('历史版本（`ES2016`–`ES2024`）');
     expect(updated.startsWith('# Skill\n\n人工正文。\n')).toBe(true);
     expect(updated.endsWith('\n\n后续人工正文。')).toBe(true);
+  });
+
+  it('年份不超过 4 个时不输出历史折叠行', () => {
+    const references = createEditionReferences(
+      dataset([
+        proposal({ id: 'proposal-next', edition: 2028 }),
+        proposal({ id: 'proposal-current', edition: 2027 }),
+      ]),
+    );
+    const before = [
+      '<!-- edition-references:start -->',
+      '<!-- edition-references:end -->',
+    ].join('\n');
+
+    const updated = updateEditionReferenceLinks(before, references);
+
+    expect(updated).toContain('**[ES2028](./references/es2028.md)**');
+    expect(updated).toContain('**[ES2027](./references/es2027.md)**');
+    expect(updated).not.toContain('历史版本');
   });
 
   it.each([

@@ -5,7 +5,7 @@ description: Install the TC39 Atlas Skill so an AI agent can adopt stable ECMASc
 
 # Connect an AI agent
 
-TC39 Atlas provides the `modernize-ecmascript` Skill. It combines TC39 proposal maturity with the parser, transformer, and output target actually used by the target code to select safe syntax. When the user requests a specific API, it also checks the runtime, polyfills, and implementation leads from the proposal.
+TC39 Atlas provides the `modernize-ecmascript` Skill. It combines a rolling overview of recent ECMAScript capabilities with the parser, transformer, and runtime baseline actually used by the target code to safely adopt modern syntax and standard built-in APIs, checking polyfills and proposal implementation leads when needed.
 
 ## Install the Skill
 
@@ -25,7 +25,7 @@ After installation, start a new AI agent session so the Skill is loaded.
 
 ## Use it in an AI agent
 
-Writing or modifying JavaScript or TypeScript requires no extra instruction. The Skill considers only code newly written, currently being modified, or already touched by the current task, and uses the actual source transformation chain to adopt safe Stage 4 syntax. If the transformer or output target cannot be determined, it silently skips modernization without blocking the original task. Standard built-in APIs that require runtime support or a polyfill are not adopted automatically in this daily mode.
+Writing or modifying JavaScript or TypeScript requires no extra instruction. With a built-in rolling overview of the latest four ECMAScript editions, the Skill considers only code newly written or currently being modified in the task, and checks the project's transformation chain and target runtime baseline to adopt safe Stage 4 syntax and natively supported standard built-in APIs. If the baseline does not support a capability or cannot be determined, it silently falls back to conventional code without adding polyfills or blocking the original task.
 
 To write code for a specific environment or ECMAScript version, provide the constraints directly:
 

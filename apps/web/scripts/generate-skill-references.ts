@@ -16,10 +16,13 @@ const LLMS_URL = `${ATLAS_ROOT}/llms.txt`;
 const EDITION_REFERENCE_PATTERN = /^es\d{4}\.md$/;
 const EDITION_LINKS_START = '<!-- edition-references:start -->';
 const EDITION_LINKS_END = '<!-- edition-references:end -->';
+/** SKILL.md 默认直接展开最近 4 个年份的能力清单，更早年份折叠为按需历史入口。 */
+export const RECENT_EDITION_WINDOW = 4;
 
 export interface EditionReference {
   edition: number;
   fileName: string;
+  labels: readonly string[];
   content: string;
 }
 
@@ -85,6 +88,7 @@ export function createEditionReferences(
     return {
       edition,
       fileName: `es${edition}.md`,
+      labels: proposals.map((proposal) => proposalLabel(proposal)),
       content: renderEditionReference(edition, proposals),
     };
   });
@@ -98,7 +102,21 @@ function singleMarkerIndex(content: string, marker: string): number {
   return index;
 }
 
-/** 只替换标记包围的年份列表，避免生成器改写其他人工维护内容。 */
+function renderHistoricalEditionsLine(
+  archived: readonly EditionReference[],
+): string | null {
+  if (archived.length === 0) return null;
+  const newestArchived = archived[0];
+  const oldestArchived = archived.at(-1);
+  if (!newestArchived || !oldestArchived) return null;
+  const rangeLabel =
+    newestArchived.edition === oldestArchived.edition
+      ? `\`ES${newestArchived.edition}\``
+      : `\`ES${oldestArchived.edition}\`–\`ES${newestArchived.edition}\``;
+  return `- 历史版本（${rangeLabel}）：日常编码无需展开；仅在用户明确询问特定旧版或项目锁定旧基线时，按需读取 \`./references/es<年份>.md\`。`;
+}
+
+/** 只替换标记包围的年份列表：直出最近年份提案速查，折叠早年历史入口。 */
 export function updateEditionReferenceLinks(
   skillContent: string,
   references: readonly EditionReference[],
@@ -108,13 +126,17 @@ export function updateEditionReferenceLinks(
   if (endIndex < startIndex + EDITION_LINKS_START.length) {
     throw new Error('SKILL.md 年份入口标记顺序无效');
   }
-  const links = references
-    .map(
-      (reference) =>
-        `- [ES${reference.edition}](./references/${reference.fileName})`,
-    )
-    .join('\n');
-  const generatedBlock = `${EDITION_LINKS_START}\n${links}\n${EDITION_LINKS_END}`;
+  const recent = references.slice(0, RECENT_EDITION_WINDOW);
+  const archived = references.slice(RECENT_EDITION_WINDOW);
+  const recentLines = recent.map((reference) => {
+    const summary = reference.labels.join('、');
+    return summary
+      ? `- **[ES${reference.edition}](./references/${reference.fileName})**：${summary}`
+      : `- **[ES${reference.edition}](./references/${reference.fileName})**`;
+  });
+  const historicalLine = renderHistoricalEditionsLine(archived);
+  const lines = historicalLine ? [...recentLines, historicalLine] : recentLines;
+  const generatedBlock = `${EDITION_LINKS_START}\n${lines.join('\n')}\n${EDITION_LINKS_END}`;
   return `${skillContent.slice(0, startIndex)}${generatedBlock}${skillContent.slice(endIndex + EDITION_LINKS_END.length)}`;
 }
 

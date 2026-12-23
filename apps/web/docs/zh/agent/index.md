@@ -5,7 +5,7 @@ description: 安装 TC39 Atlas Skill，让 AI Agent 在项目兼容范围内使�
 
 # 接入 AI Agent
 
-TC39 Atlas 提供 `modernize-ecmascript` Skill。它会结合 TC39 提案成熟度与目标代码真实经过的解析器、转换器和输出目标，选择可以安全使用的新语法；用户指定某项 API 时，还会继续检查运行时、polyfill 和提案实现线索。
+TC39 Atlas 提供 `modernize-ecmascript` Skill。它会结合近期 ECMAScript 能力速览与目标代码真实的解析转换链及运行基线，在兼容范围内选择可安全使用的现代语法与标准内置 API，并按需核查 polyfill 与提案实现线索。
 
 ## 安装 Skill
 
@@ -25,7 +25,7 @@ npx skills add https://github.com/bosens-China/tc39-atlas --skill modernize-ecma
 
 ## 在 AI Agent 中使用
 
-编写或修改 JavaScript、TypeScript 时无需额外指令。Skill 只会在当前任务中新写、正在修改或已经触及的代码区域内，根据实际源码转换链尝试采用安全、稳定的 Stage 4 语法；如果无法确定转换器或输出目标，它会静默跳过现代化判断，不阻塞原任务。依赖运行时实现或 polyfill 的标准内置 API 不会在日常模式中自动采用。
+编写或修改 JavaScript、TypeScript 时无需额外指令。Skill 内置自动滚动的近 4 年 ECMAScript 能力速览，只会在当前任务中新写或正在修改的区域内，结合项目真实转换链与目标运行基线尝试采用安全的 Stage 4 语法与原生受支持的标准内置 API；如果目标基线不支持或无法确定，它会静默沿用传统写法，不擅自添加 polyfill 或阻塞原任务。
 
 如果希望按指定环境或 ES 版本编写代码，可以直接给出约束：
 
